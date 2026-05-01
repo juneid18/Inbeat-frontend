@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Epilogue:wght@700;800;900&family=Manrope:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ── Obsidian Groove Design System Tokens ──────────────────────── */
+:root {
+  /* Surfaces */
+  --bg:               #13121c;
+  --surface-low:      #1b1b25;
+  --surface:          #1f1f29;
+  --surface-high:     #292934;
+  --surface-highest:  #34343f;
+  --surface-lowest:   #0d0d17;
+
+  /* Brand */
+  --primary:          #d2bbff;
+  --primary-container:#7c3aed;
+  --secondary:        #ffb0cd;
+  --secondary-container:#aa0266;
+  --tertiary:         #fda9ff;
+  --tertiary-container:#b006c4;
+
+  /* Text */
+  --on-bg:            #e4e1ef;
+  --on-surface:       #e4e1ef;
+  --on-surface-var:   #ccc3d8;
+  --outline:          #958da1;
+  --outline-var:      #4a4455;
+
+  /* Fonts */
+  --font-display: 'Epilogue', sans-serif;
+  --font-body:    'Manrope', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  color: var(--on-bg);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--surface-lowest); }
+::-webkit-scrollbar-thumb { background: var(--primary-container); border-radius: 3px; }
+
+/* ── Typography scale ── */
+.font-display { font-family: var(--font-display); }
+
+/* ── Gradient text ── */
+.grad-text {
+  background: linear-gradient(135deg, #d2bbff 0%, #ec4899 60%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Shimmer animation on gradient text ── */
+@keyframes shimmer {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #d2bbff 0%, #ec4899 25%, #fda9ff 50%, #ec4899 75%, #d2bbff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ── Gradient CTA button ── */
+.btn-primary {
+  background: linear-gradient(135deg, #7c3aed 0%, #aa0266 100%);
+  color: #ede0ff;
+  font-family: var(--font-body);
+  font-weight: 700;
+  border-radius: 9999px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+.btn-primary:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 60px rgba(124,58,237,0.55), 0 0 120px rgba(170,2,102,0.25);
+}
+
+/* ── Ghost glass button ── */
+.btn-glass {
+  background: rgba(52, 52, 63, 0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(149,141,161,0.2);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-weight: 600;
+  border-radius: 9999px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.btn-glass:hover {
+  background: rgba(52, 52, 63, 0.75);
+  transform: scale(1.03);
+}
+
+/* ── Glassmorphism surface ── */
+.glass-card {
+  background: rgba(52, 52, 63, 0.35);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(149,141,161,0.12);
+  border-radius: 1.5rem;
+}
+
+/* ── Ambient orb ── */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Floating phone animation ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-16px); }
+}
+.phone-float { animation: float 6s ease-in-out infinite; }
+
+/* ── EQ bars ── */
+@keyframes eq-wave {
+  0%, 100% { transform: scaleY(0.35); }
+  50%       { transform: scaleY(1); }
+}
+.eq-bar {
+  display: inline-block;
+  border-radius: 3px;
+  animation: eq-wave 1.1s ease-in-out infinite;
+  transform-origin: bottom;
+}
+.eq-bar:nth-child(1) { animation-delay: 0s; }
+.eq-bar:nth-child(2) { animation-delay: 0.15s; }
+.eq-bar:nth-child(3) { animation-delay: 0.05s; }
+.eq-bar:nth-child(4) { animation-delay: 0.25s; }
+.eq-bar:nth-child(5) { animation-delay: 0.1s; }
+.eq-bar:nth-child(6) { animation-delay: 0.2s; }
+
+/* ── Progress bar fill ── */
+@keyframes progress-fill {
+  from { width: 0; }
+  to   { width: 42%; }
+}
+.progress-fill { animation: progress-fill 2s ease forwards; }
+
+/* ── Fade up on scroll (JS adds .visible) ── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Gradient border card ── */
+.gradient-border-card {
+  position: relative;
+  border-radius: 2rem;
+  background: rgba(31,31,41,0.8);
+  backdrop-filter: blur(60px);
+}
+.gradient-border-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #7c3aed55, #ec489955, #7c3aed55, #b006c455);
+  background-size: 300% 300%;
+  animation: border-shift 6s ease infinite;
+  z-index: -1;
+}
+@keyframes border-shift {
+  0%,100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+/* ── Noise texture overlay to add depth ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ── Pill badge ── */
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(52,52,63,0.6);
+  border: 1px solid rgba(124,58,237,0.35);
+  border-radius: 9999px;
+  padding: 6px 14px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--on-surface-var);
+  backdrop-filter: blur(20px);
+}
+
+/* ── Stat strip ── */
+.stat-value {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 3rem;
+  letter-spacing: -0.03em;
+}
+
+/* ── Feature icon wrapper ── */
+.feat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+/* ── FAQ ── */
+details summary { list-style: none; cursor: pointer; }
+details summary::-webkit-details-marker { display: none; }
+details[open] .faq-icon { transform: rotate(45deg); }
+.faq-icon { transition: transform 0.3s ease; }
+
+/* ── Sticky nav glass ── */
+.nav-glass {
+  background: rgba(19,18,28,0.75);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border-bottom: 1px solid rgba(149,141,161,0.08);
+}
+
+/* ── Pulse glow on CTA button ── */
+@keyframes pulse-glow {
+  0%,100% { box-shadow: 0 0 30px rgba(124,58,237,0.4); }
+  50%      { box-shadow: 0 0 80px rgba(124,58,237,0.7), 0 0 140px rgba(170,2,102,0.3); }
+}
+.pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }

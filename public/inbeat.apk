@@ -1,0 +1,3 @@
+THIS IS A PLACEHOLDER FOR THE INBEAT APK. 
+Please replace this file with the actual compiled APK from your Expo project.
+To generate a real APK, use: eas build -p android --profile preview
